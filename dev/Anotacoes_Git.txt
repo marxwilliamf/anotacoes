@@ -1,3 +1,8 @@
+
+git clone --mirror https://github.com/flutter/flutter.git
+
+
+
 ?? - Untracked files
 A - Files added to stage
 M - Modified files
@@ -269,6 +274,12 @@ Changes to be committed:
 
 
 ///////////////////
+
+Renomear 
+
+git branch -m novo-nome
+
+
 ///RESUMO
 
 renomei anotacoes_kvm.txt na pasta

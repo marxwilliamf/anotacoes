@@ -349,6 +349,15 @@ alias sts="/./home/alemao/Downloads/sts-4.11.1.RELEASE/SpringToolSuite4"
 alias stsIcon="//home/alemao/Downloads/sts-4.11.1.RELEASE/icon.xpm"
 
 
+alias lsw="ls -ask --color=none"
+alias gc="gcc -o w"
+gc 2.c
+alias w="./w"
+
+
+
+
+
 export TERM=terminal
 
 
@@ -459,6 +468,8 @@ Não sei se funciona
 usuario ALL=NOPASSWD:/bin/mount e pronto!!!
 
 
+/////
+usermod -aG sudo seu_usuario
 
 ## LISTAR USUARIOS #############################################################
 

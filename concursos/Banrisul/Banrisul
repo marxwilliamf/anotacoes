@@ -1,0 +1,185 @@
+
+2.3.2 ÁREA 2: DESENVOLVIMENTO DE SOFTWARE
+
+DESCRIÇÃO SUMÁRIA DAS ATIVIDADES: 
+
+criar e manter sistemas informatizados, levantar e especificar
+requisitos e funcionalidades, auxiliar a definir a arquitetura e escolher ferramentas de desenvolvimento;
+desenvolver programas e aplicativos, codificá‐los, testá‐los e implantá‐los; prestar suporte técnico, definir
+e implementar rotinas de teste e inspeção de qualidade, e realizar testes manuais e automatizados;
+analisar dados corporativos, definir padrões de integração e reuso de componentes, aplicação de
+tecnologias inovadoras, construção de relatórios e dashboards em BI, e participação em projetos de
+ciência de dados, machine learning e inteligência artificial; executar outras atividades que lhe forem
+delegadas.
+
+
+
+ANEXO IV
+
+DOS OBJETOS DE AVALIAÇÃO (HABILIDADES E CONHECIMENTOS)
+
+1 HABILIDADES
+
+1.1 As questões das provas poderão avaliar habilidades que vão além do mero conhecimento
+memorizado, abrangendo compreensão, aplicação, análise, síntese e avaliação, com o intuito de valorizar
+a capacidade de raciocínio.
+
+1.2 Cada questão das provas poderá contemplar mais de um objeto de avaliação.
+
+2 CONHECIMENTOS
+
+2.1 Nas provas, serão avaliados, além de habilidades, conhecimentos conforme descritos a seguir.
+
+2.1.1 CONHECIMENTOS BÁSICOS
+
+
+LÍNGUA PORTUGUESA: 
+
+1 Compreensão e interpretação de textos de gêneros variados. 
+2 Reconhecimento de tipos e gêneros textuais. 
+3 Domínio da ortografia oficial. 
+4 Domínio dos mecanismos de coesão textual.
+4.1 Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual. 
+4.2 Emprego de tempos e modos verbais. 
+5 Domínio da estrutura morfossintática do período. 
+5.1 Emprego das classes de palavras. 
+5.2 Relações de coordenação entre orações e entre termos da oração. 
+5.3 Relações de subordinação entre orações e entre termos da oração.
+5.4 Emprego dos sinais de pontuação. 
+5.5 Concordância verbal e nominal. 5.6 Regência verbal e nominal.
+5.7 Emprego do sinal indicativo de crase. 
+5.8 Colocação dos pronomes átonos. 
+6 Reescrita de frases e parágrafos do texto. 6.1 Significação das palavras. 
+6.2 Substituição de palavras ou de trechos de texto. 
+6.3 Reorganização da estrutura de orações e de períodos do texto. 
+6.4 Reescrita de textos de diferentes gêneros e níveis de formalidade. 
+7 Redação oficial, conforme Manual de Redação da Presidência da República.
+
+
+LÍNGUA INGLESA: 
+
+1 Compreensão de textos escritos em língua inglesa. 
+2 Itens gramaticais relevantes para o entendimento dos sentidos dos textos.
+
+
+RACIOCÍNIO LÓGICO: 
+
+1 Razões e proporções. 
+1.1 Divisão proporcional. 
+1.2 Regras de três simples e compostas. 
+2 Compreensão de estruturas lógicas. 
+3 Lógica de argumentação: analogias, inferências, deduções e conclusões. 
+4 Lógica sentencial (ou proposicional). 
+4.1 Proposições simples e compostas. 
+4.2 Tabelas‐verdade. 
+4.3 Equivalências. 
+4.4 Leis de De Morgan. 
+4.5 Diagramas lógicos. 
+5 Lógica de primeira ordem. 
+6 Princípios de contagem e probabilidade. 
+7 Operações com conjuntos. 
+8 Raciocínio lógico envolvendo problemas aritméticos, geométricos e matriciais.
+
+
+LEGISLAÇÃO: 
+
+1 Política Nacional para as Mulheres. 
+2 Política Nacional de Enfrentamento à Violência contra as Mulheres. 
+3 Estatuto Nacional da Igualdade Racial — Lei Federal nº 12.288/2010. 
+4 Estatuto Estadual da Igualdade Racial — Lei Estadual nº 13.694/2011. 
+5 Lei nº 13.709/2018 (Lei Geral de Proteção de Dados Pessoais).
+
+
+ÁREA 2: DESENVOLVIMENTO DE SOFTWARE
+
+PROCESSO: 
+
+1 Ciclos de vida. 
+1.1 Modelo cascata. 
+1.2 Modelo ágil. 
+2 Metodologias ágeis de desenvolvimento. 
+2.1 Scrum, TDD, Modelagem Ágil e Kanban.
+
+BANCO DE DADOS: 
+1 Arquitetura de banco de dados relacional. 
+2 Modelagem de dados: físico, lógico e conceitual. 
+3 SQL/ANSI. 
+4 Índices e otimização de acesso.
+
+
+TÉCNICAS E LINGUAGENS DE PROGRAMAÇÃO: 
+
+1 Linguagens. 
+
+1.1 Java, JavaScript, C# 
+1.2 HTML5, CSS3. 
+2 Programação orientada à objetos. 
+2.1 Classes, Herança, Composição, Interfaces, Polimorfismo. 
+3 Processamento assíncrono e mensageria. 
+4 Boas práticas de programação. 
+4.1 SOLID. 4.2 Design Patterns.
+
+ENGENHARIA DE SOFTWARE: 
+
+1 Engenharia de requisitos. 
+2 Análise e projeto. 
+3 Implementação: orientação a objetos, estrutura de dados e algoritmos. 
+4 Qualidade. 
+4.1 Análise de código. 
+4.2 Teste unitário. 
+4.3 Teste de integração. 
+4.4 Teste de carga, estresse. 
+5 DevSecOps. 6 Segurança da Informação.
+6.1 Confiabilidade, integridade e disponibilidade.
+
+ARQUITETURA: 
+
+1 Tecnologias de integração. 
+1.1 Web services e APIs. 
+1.1.1 RESTful. 1.2 Mensageria. 
+2 Padrões de arquitetura. 
+2.1 Arquitetura em Camadas. 
+2.2 Arquitetura Cliente‐servidor. 
+2.3 Arquitetura orientada a serviços. 
+2.4 Arquitetura de microsserviços. 
+2.5 Arquitetura orientada a eventos. 
+2.6 Front end, Back end e Full stack. 
+3 Transações distribuídas.
+
+TECNOLOGIAS EMERGENTES: 
+1. Inteligência artificial: Fundamentos e aplicações. 
+2. Aprendizado de máquina. 
+3 IA generativa.
+
+
+
+
+
+prova discursiva, ambas de caráter eliminatório e classificatório, conforme quadro a seguir:
+
+PARA TODOS OS CANDIDATOS PROVA/TIPO ÁREA DE CONHECIMENTO DISCIPLINAS Nº DE
+
+QUESTÕES
+
+
+Provas objetivas (P1) Conhecimentos básicos
+Língua Portuguesa           10
+Língua Inglesa              5
+Raciocínio Lógico           11
+Legislação                  4
+
+Prova discursiva (P3) Conhecimentos específicos de cada cargo/área –        1
+
+
+
+
+ÁREA 2: DESENVOLVIMENTO DE SOFTWARE
+
+Prova objetiva (P2) Conhecimentos específicos
+
+Processo                                    4
+Banco de Dados                              8
+Técnicas e Linguagens de Programação        24
+Engenharia de Software                      6
+Arquitetura                                 5
+Tecnologias Emergentes                      3

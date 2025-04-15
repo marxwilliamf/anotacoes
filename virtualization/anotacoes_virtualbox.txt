@@ -8,3 +8,11 @@ egrep --color -i "svm|vmx" /proc/cpuinfo
 
 
 Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All
+
+
+
+
+
+Vá para Configuração do Computador -> Modelos Administrativos -> Componentes do Windows 
+    -> Serviços de Área de Trabalho Remota -> Host de Sessão de Área de Trabalho Remota 
+        -> Redirecionamento de Dispositivo e Recurso;

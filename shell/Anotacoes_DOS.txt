@@ -29,3 +29,58 @@ tree c:\ /f | more
 ##########################################################################################
 
 
+
+
+
+
+
+
+
+
+
+
+
+Criar Prendrive Bootável
+
+diskpart
+
+: abre a ferramenta diskpart;
+
+list disk
+
+: lista os discos em uso no computador, numerando cada um deles;
+
+select disk X
+
+: substitua o X pelo número correspondente ao seu pendrive na lista exibida com o comando acima;
+
+clean
+
+: elimina todos os dados da partição (no caso, o pendrive);
+
+create partition primary
+
+: cria uma nova partição;
+
+active
+
+: ativa a partição para que ela seja bootável;
+
+format fs=fat32 quick
+
+: formatação rápida no sistema de arquivos FAT32;
+
+assign
+
+: atribui uma letra ao seu pendrive;
+
+exit
+
+: fecha a ferramenta diskpart;
+
+exit
+
+: fecha o prompt de comando.
+
+
+Feito isso, você só precisará copiar e colar o conteúdo do seu DVD de instalação ou imagem ISO no pendrive e iniciar o seu PC a partir do dispositivo.

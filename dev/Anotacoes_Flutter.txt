@@ -11,7 +11,7 @@ flutter config --android-sdk="C:\Users\marxw\AppData\Local\Android\Sdk"
 flutter config --android-sdk="C:\Users\marxw\AppData\Local\Android\Sdk\tools\bin"
 flutter config --android-sdk=C:\Users\User\AppData\Local\Android\Sdk\tools\bin
 flutter config --android-studio-dir="C:\Program Files\Android\Android Studio"
-
+flutter config --android-studio-dir="C:\Program Files\Android\Android Studio\bin"
 /.../AppData\Local\Android\Sdk\tools\bin> ./sdkmanager.bat --licenses
 flutter doctor --android-licenses
 C:\src\flutter\bin
@@ -35,3 +35,13 @@ Linux
 
 flutter config --android-sdk="$HOME/Android/Sdk"
 flutter config --android-studio-dir=/snap/android-studio/current/android-studio
+
+
+
+
+git clone --mirror https://github.com/flutter/flutter.git
+
+
+
+
+flutter create meu_projeto

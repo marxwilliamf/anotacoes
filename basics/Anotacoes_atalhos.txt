@@ -1,0 +1,26 @@
+
+Navegador
+	F5 : Atualizar, usa a cache
+	Ctrl + F5 : Alualizar até a cache
+
+
+
+
+
+Windows
+	Win + L : Bloqueio de Tela
+	Crtl + C : Copia
+	Ctrl + V : Cola
+	Ctrl + X : Recorta
+	Ctrl + A : Seleciona Tudo
+	Ctrl + S : Salva
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	

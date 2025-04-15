@@ -41,3 +41,20 @@ wsl --install
 
 
 Get-FileHash file.iso
+
+
+
+
+
+
+
+Remove-Item -Path pasta -Recurse -Force
+Remove-Item -Path "caminho da pasta" -Recurse -Force
+
+
+
+
+
+
+
+

@@ -1,0 +1,17 @@
+httpd.conf
+
+Adiciona no final Final
+
+
+AddHandler application/x-httpd-php .php
+AddType application/x-httpd-php .php .html
+# before PHP 8.0.0 the name of the module was php7_module
+LoadModule php_module "C:\php-8.4.5\php8apache2_4.dll"
+<FilesMatch \.php$>
+    SetHandler application/x-httpd-php
+</FilesMatch>
+# configure the path to php.ini
+PHPIniDir "C:\php-8.4.5"
+
+
+

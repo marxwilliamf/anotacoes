@@ -193,3 +193,19 @@ strcpy(perfil[i].nome, mnome[rand()%mnmax]);
 #############################################################################
 
 int main(int argc, char **argv)
+
+	
+### Compilar com GCC ###
+# gcc -o file file.c   #
+# ./file               #
+########################
+
+
+
+
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\ucrt
+
+
+
+
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\ucrt;C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\winrt;C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um;C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\shared;C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\cppwinrt\winrt
