@@ -2,18 +2,13 @@ Anotações PowerShell
 
 clear  //limpar
 
-
 $Env:<variable-name> = "<new-value>"  //criar e editar variáveis de ambiente
 $Env:SERVER_PORT=8083
-
 
 [Environment]::SetEnvironmentVariable('SERVER_PORT','')  //removendo
 [Environment]::GetEnvironmentVariable('SERVER_PORT')
 
-
 $Env:Path //Mostrar PATH
-
-
 
 Test-NetConnection -ComputerName <IP address or hostname> -Port <port number>
 Test-NetConnection -ComputerName 127.0.0.1 -Port 36
@@ -32,20 +27,12 @@ Windows 11 - Virtualbox Bidirecional
 
 Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All
 
-
-
-
 como administrador
 wsl --install
 
 
 
 Get-FileHash file.iso
-
-
-
-
-
 
 
 Remove-Item -Path pasta -Recurse -Force
@@ -56,5 +43,227 @@ Remove-Item -Path "caminho da pasta" -Recurse -Force
 
 
 
+Listar arquivos e pastas em um diretório:
+    Get-ChildItem
+
+Ou, de forma abreviada:
+    gci
+    dir
+    ls
 
 
+Navegar entre diretórios:
+    Set-Location C:\Windows
+
+Ou, de forma abreviada:
+    cd C:\Windows
+
+
+Exibir o conteúdo de um arquivo de texto:
+    Get-Content .\meuarquivo.txt
+Ou, de forma abreviada:
+    cat .\meuarquivo.txt
+    gc .\meuarquivo.txt
+    type .\meuarquivo.txt
+
+
+
+Obter a data e hora atuais:
+    Get-Date
+Listar os processos em execução:
+    Get-Process
+Ou, de forma abreviada:
+    gps
+    ps
+    
+Obter ajuda sobre um comando (cmdlet):
+    Get-Help Get-Process
+Para ajuda mais detalhada, incluindo exemplos:
+    Get-Help Get-Process -Full
+    Get-Help Get-Process -Examples
+Criar um novo diretório:
+    New-Item -ItemType Directory -Name "MeuNovoDiretorio"
+Ou, de forma abreviada:
+    mkdir MeuNovoDiretorio
+    md MeuNovoDiretorio
+
+Copiar um arquivo:
+    Copy-Item -Path "C:\temp\origem.txt" -Destination "C:\temp\destino.txt"
+Ou, de forma abreviada:
+    copy "C:\temp\origem.txt" "C:\temp\destino.txt"
+    cp "C:\temp\origem.txt" "C:\temp\destino.txt"
+
+Remover um arquivo:
+    Remove-Item -Path "C:\temp\arquivo_para_remover.txt"
+Ou, de forma abreviada:
+    del "C:\temp\arquivo_para_remover.txt"
+    rm "C:\temp\arquivo_para_remover.txt"
+    erase "C:\temp\arquivo_para_remover.txt"
+
+
+//////////////////////////////////////////////////////
+
+Nível Intermediário: Pipelines, Filtragem e Objetos
+Aqui, começamos a combinar comandos, manipular a saída e trabalhar com a natureza orientada a objetos do PowerShell.
+----8-88
+Listar os 5 processos que mais consomem CPU:
+    Get-Process | Sort-Object CPU -Descending | Select-Object -First 5
+    Get-Process: Obtém todos os processos.
+    |: O operador de pipeline envia a saída do comando anterior para o próximo.
+    Sort-Object CPU -Descending: Ordena os processos pela propriedade CPU em ordem decrescente.
+    Select-Object -First 5: Seleciona os primeiros 5 objetos da lista ordenada.
+Encontrar todos os serviços parados e tentar iniciá-los:
+    Get-Service | Where-Object {$_.Status -eq 'Stopped'} | Start-Service -Verbose
+    Get-Service: Lista todos os serviços.
+    Where-Object {$_.Status -eq 'Stopped'}: Filtra os serviços cujo status é 'Stopped'. $_ representa o objeto atual no pipeline.
+    Start-Service -Verbose: Tenta iniciar os serviços filtrados e exibe informações detalhadas sobre a operação.
+
+Exportar uma lista de arquivos em um diretório para um arquivo CSV:
+    Get-ChildItem C:\Scripts | Select-Object Name, Length, LastWriteTime | Export-Csv -Path C:\Relatorios\lista_de_scripts.csv -NoTypeInformation
+    Select-Object Name, Length, LastWriteTime: Seleciona apenas as propriedades Name, Length (tamanho em bytes) e LastWriteTime (data da última modificação) dos arquivos.
+    Export-Csv -Path C:\Relatorios\lista_de_scripts.csv -NoTypeInformation: Exporta os objetos selecionados para um arquivo CSV, sem incluir informações de tipo do objeto.
+Obter informações sobre o sistema operacional:
+    Get-ComputerInfo | Select-Object OsName, OsVersion, CsSystemType
+Verificar se uma pasta específica existe e, se não, criá-la:
+    $caminhoPasta = "C:\MinhaPastaTemporaria"
+    if (-not (Test-Path $caminhoPasta)) {
+        New-Item -ItemType Directory -Path $caminhoPasta
+        Write-Host "Pasta '$caminhoPasta' criada com sucesso."
+    } else {
+        Write-Host "Pasta '$caminhoPasta' já existe."
+    }
+Renomear todos os arquivos .log em uma pasta para .txt:
+    Get-ChildItem C:\Logs\*.log | Rename-Item -NewName {$_.Name -replace '\.log$','.txt'} -WhatIf
+    -replace '\.log$','.txt': Usa uma expressão regular para substituir a extensão .log por .txt no final do nome do arquivo.
+    -WhatIf: Parâmetro de segurança que mostra o que aconteceria se o comando fosse executado, sem realmente fazer as alterações. Remova -WhatIf para executar a renomeação.
+
+/////////////////////////////////////////////////////////////
+
+Nível Avançado: Scripting, Funções, Módulos e Gerenciamento Remoto
+Este nível envolve a criação de scripts reutilizáveis, automação de tarefas complexas, desenvolvimento de funções personalizadas e gerenciamento de múltiplos sistemas.
+
+Criar uma função simples para saudação:
+
+function Saudar {
+    param (
+        [string]$Nome = "Mundo"
+    )
+    Write-Host "Olá, $Nome!"
+}
+
+# Chamar a função
+Saudar
+Saudar -Nome "Usuário"
+
+
+Script para verificar o espaço em disco em servidores remotos e enviar um alerta por email (conceitual):
+PowerShell
+
+# Lista de servidores
+$servidores = "Servidor01", "Servidor02", "Servidor03"
+$limitePercentual = 15 # Alerta se o espaço livre for menor que 15%
+
+foreach ($servidor in $servidores) {
+    try {
+        Write-Host "Verificando espaço em disco em $servidor..."
+        $discos = Get-CimInstance -ClassName Win32_LogicalDisk -ComputerName $servidor -Filter "DriveType=3" |
+                  Select-Object DeviceID,
+                                @{Name="TotalGB"; Expression={[math]::Round($_.Size / 1GB, 2)}},
+                                @{Name="LivreGB"; Expression={[math]::Round($_.FreeSpace / 1GB, 2)}},
+                                @{Name="PercentualLivre"; Expression={[math]::Round(($_.FreeSpace / $_.Size) * 100, 2)}}
+
+        foreach ($disco in $discos) {
+            Write-Host "  Disco $($disco.DeviceID): $($disco.LivreGB)GB livres ($($disco.PercentualLivre)%)"
+            if ($disco.PercentualLivre -lt $limitePercentual) {
+                Write-Warning "ALERTA: Espaço em disco baixo no disco $($disco.DeviceID) do servidor $servidor!"
+                # Aqui você poderia adicionar a lógica para enviar um email
+                # Ex: Send-MailMessage -To "admin@empresa.com" -Subject "Alerta de Espaço em Disco: $servidor" -Body "..."
+            }
+        }
+    }
+    catch {
+        Write-Error "Não foi possível conectar ou obter informações de $servidor: $($_.Exception.Message)"
+    }
+}
+Get-CimInstance: Usado para obter informações de gerenciamento (WMI) de sistemas locais ou remotos. É o sucessor mais moderno do Get-WmiObject.
+try...catch: Bloco para tratamento de erros, permitindo que o script continue mesmo se um servidor estiver inacessível.
+Propriedades calculadas ( @{Name="..."; Expression={...}} ): Permitem formatar ou calcular novos campos na saída.
+Trabalhar com APIs REST (Exemplo: obter informações de uma API pública):
+PowerShell
+
+try {
+    $uri = "https://api.publicapis.org/entries?category=Animals&https=true"
+    $resposta = Invoke-RestMethod -Uri $uri -Method Get
+
+    if ($resposta.count -gt 0) {
+        Write-Host "Encontradas $($resposta.count) APIs sobre animais:"
+        $resposta.entries | Select-Object API, Description, Link | Format-Table -AutoSize
+    } else {
+        Write-Host "Nenhuma API encontrada para a categoria especificada."
+    }
+}
+catch {
+    Write-Error "Erro ao chamar a API: $($_.Exception.Message)"
+}
+Invoke-RestMethod: Envia requisições HTTP/HTTPS para APIs REST e converte a resposta (geralmente JSON ou XML) em objetos PowerShell.
+Criar um módulo PowerShell simples: Um módulo agrupa funções, variáveis e outros recursos relacionados para facilitar a reutilização e distribuição.
+PowerShell
+
+# MeuModulo.psm1
+function Get-CustomDate {
+    return "A data personalizada é: $(Get-Date -Format 'dd-MM-yyyy HH:mm:ss')"
+}
+
+Export-ModuleMember -Function Get-CustomDate
+
+# Para usar o módulo (após salvá-lo em um diretório no $env:PSModulePath):
+# Import-Module MeuModulo
+# Get-CustomDate
+Gerenciamento de configurações com Desired State Configuration (DSC): DSC é uma plataforma no PowerShell que permite gerenciar e implantar configurações de software e hardware de forma declarativa.
+PowerShell
+
+# Exemplo conceitual de uma configuração DSC
+Configuration MyWebServer {
+    Import-DscResource -ModuleName PSDesiredStateConfiguration
+
+    Node "Server01" {
+        WindowsFeature IIS {
+            Ensure = "Present"
+            Name   = "Web-Server"
+        }
+
+        File MyWebApp {
+            Ensure          = "Present"
+            Type            = "Directory"
+            DestinationPath = "C:\inetpub\wwwroot\MyApp"
+            SourcePath      = "\\FileServer\WebAppContent" # Necessita de credenciais se for acesso de rede
+            Recurse         = $true
+        }
+    }
+}
+
+# Para compilar a configuração (cria um arquivo .mof)
+# MyWebServer -OutputPath C:\DSCConfigs
+
+# Para aplicar a configuração
+# Start-DscConfiguration -Path C:\DSCConfigs -Wait -Verbose
+Automação de tarefas agendadas:
+PowerShell
+
+# Define a ação (o que o script fará)
+$acao = New-ScheduledTaskAction -Execute "PowerShell.exe" -Argument "-File C:\Scripts\MeuScriptDiario.ps1"
+
+# Define o gatilho (quando o script será executado)
+$gatilho = New-ScheduledTaskTrigger -Daily -At 3am
+
+# Define as configurações da tarefa
+$principal = New-ScheduledTaskPrincipal -UserId "NT AUTHORITY\SYSTEM" -LogonType ServiceAccount -RunLevel Highest
+
+# Registra a tarefa agendada
+Register-ScheduledTask -Action $acao -Trigger $gatilho -Principal $principal -TaskName "MeuRelatorioDiario" -Description "Executa o script MeuScriptDiario.ps1 diariamente."
+
+# Para listar tarefas agendadas:
+# Get-ScheduledTask | Where-Object {$_.TaskName -like "Meu*"}
+
+# Para desregistrar uma tarefa:
+# Unregister-ScheduledTask -TaskName "MeuRelatorioDiario" -Confirm:$false

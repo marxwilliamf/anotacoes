@@ -1,0 +1,15 @@
+
+
+
+
+
+rm(list = ls())                     //Limpa variáveis de ambiente
+
+
+install.packages("ggplot2")
+
+
+
+Ver versão instalada
+    library(ggplot2)
+    packageVersion("ggplot2")  # mostra a versão instalada

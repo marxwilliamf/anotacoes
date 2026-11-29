@@ -1,0 +1,174 @@
+
+
+
+
+
+
+\documentclass[a4paper]{article}
+
+Outros amanhos:
+    letterpaper
+    legalpaper
+    a5paper
+    b5paper
+
+\documentclass[10pt]{article}
+\documentclass[11pt]{article}
+\documentclass[12pt]{article}
+
+\documentclass[a4paper,12pt]{article}
+
+
+
+
+\usepackage{geometry}
+
+\usepackage[
+left=3cm,
+right=2cm,
+top=3cm,
+bottom=2cm
+]{geometry}
+
+
+////////////////
+
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[
+left=3cm,
+right=2cm,
+top=3cm,
+bottom=2cm
+]{geometry}
+
+\begin{document}
+
+Meu primeiro documento.
+
+\end{document}
+
+
+///////////////////
+
+Configurando uma margem única
+    \usepackage[margin=2.5cm]{geometry}
+
+
+\usepackage{lmodern}
+
+
+Fonte parecida com Times New Roman
+    \usepackage{newtxtext,newtxmath}
+
+
+Codificação para português - Fundamental para acentos.
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage[brazil]{babel}
+
+
+
+////////////////////
+
+Documento básico profissional
+
+///
+
+
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+
+\usepackage{lmodern}
+
+\usepackage[
+left=3cm,
+right=2cm,
+top=3cm,
+bottom=2cm
+]{geometry}
+
+\begin{document}
+
+Olá!
+
+Este é meu primeiro documento em LaTeX.
+
+\end{document}
+
+/////////////////////
+
+
+\tiny
+\scriptsize
+\footnotesize
+\small
+\normalsize
+\large
+\Large
+\LARGE
+\huge
+\Huge
+
+
+
+/////
+
+Texto normal.
+
+{\Large Texto grande}
+
+Texto normal novamente.
+
+
+//////////
+
+
+
+inputenc: Como interpretar os bytes
+fontenc: Como representar os caracteres na fonte
+babel: Como escrever e hifenizar corretamente
+
+
+Latex Normal em 2026:
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage[brazil]{babel}
+
+
+
+Se você usa LuaLaTeX (recomendação moderna):
+    \usepackage[brazil]{babel}
+    \usepackage{fontspec}
+
+
+
+
+\usepackage[english]{babel}
+\usepackage[french]{babel}
+\usepackage[spanish]{babel}
+\usepackage[brazil]{babel}
+
+
+
+Método	Uso
+% comentário	Comentário de uma linha
+% no fim da linha	Ignora o restante da linha
+\usepackage{comment} + \begin{comment}...\end{comment}	Comentário de bloco
+% após comandos	Evita espaços extras gerados por quebras de linha
+
+
+\begin{comment}
+
+Texto que será ignorado.
+
+Pode ter várias linhas.
+
+\section{Teste}
+
+Tudo aqui é ignorado.
+
+\end{comment}
